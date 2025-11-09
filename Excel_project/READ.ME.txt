@@ -1,0 +1,127 @@
+# Real Estate Data Quality Assessment Project
+
+## 📊 Project Overview
+
+This project analyzes real estate property data through comprehensive data quality assessment and feature engineering. The analysis evaluates data completeness, validity, and consistency while deriving meaningful insights through calculated metrics.
+
+## 🔍 Data Quality Metrics
+
+### Completeness Analysis
+- **Average Completeness Score**: 97.7%
+- Individual column completeness ranges from 71.4% to 100%
+
+### Validity Assessment
+- **Average Validity Score**: 89.7%
+- Validity measures how well data conforms to expected formats and ranges
+
+### Consistency Evaluation
+- **Average Consistency Score**: 90.7%
+- Ensures data follows consistent patterns and relationships
+
+### Overall Data Quality
+- **Final Quality Score**: 92.7%
+
+## 📈 Key Features & Transformations
+
+### Original Columns Analyzed
+- Property_name, Area_With_Type, Square_Feet, Transaction, Status
+- Floor, Furnishing, Facing, Given_price_per_sqft, Given_Total_Price
+- Clean_Total_Price, Clean_sqft, Calculated_price/sqft, Price_Deviation%, Reliability_Category
+
+### Engineered Columns
+- **Clear_Price**: Normalized property price
+- **Clear_Sqft**: Standardized area measurement
+- **Calc_PricePerSqft**: Calculated price per square foot
+
+## 🧮 Excel Formulas Used
+
+### Core Calculation Formulas
+
+#### 1. **Price Per Square Foot Calculation**
+```excel
+=IF(Clear_Sqft>0, Clear_Price/Clear_Sqft, 0)
+```
+
+#### 2. **Price Deviation Percentage**
+```excel
+=IF(Calculated_price_sqft>0, ABS((Given_price_per_sqft-Calculated_price_sqft)/Calculated_price_sqft)*100, 0)
+```
+
+#### 3. **Data Completeness Formula**
+=(1-COUNTBLANK(range)/COUNTA(range))*100
+```
+
+#### 4. **Data Validity Formula**
+=COUNTIF(range,"Valid Value 1")+COUNTIF(range,"Valid Value 2")+...)/COUNTA(range)*100
+```
+
+#### 5. **Overall Quality Score**
+
+=(AVERAGE(Completeness_Range) + AVERAGE(Validity_Range) + AVERAGE(Consistency_Range))/3
+```
+
+### Reliability Categorization Formulas
+
+#### **Reliability Classification:**
+```excel
+=IF(O2<=10, "High Reliability",
+ IF(O2<=25, "Medium Reliability", "Low Reliability"))
+```
+Where `O2` contains the Price_Deviation%
+
+### Data Type Consistency Formulas
+
+#### **Numeric Conversion for Price Columns:**
+```excel
+=(1-COUNTIF(range,"*InvalidPattern*")/COUNTA(range))*100
+```
+
+## 📊 Column-Specific Excel Formulas
+
+### **Given_price_per_sqft**
+```excel
+=IF(Square_Feet>0, Given_Total_Price/Square_Feet, 0)
+```
+
+### **Calculated_price/sqft** 
+```excel
+=IF(Clean_sqft>0, Clean_Total_Price/Clean_sqft, 0)
+```
+
+### **Price_Deviation%**
+```excel
+=IF(Calculated_price_sqft>0, ABS((Given_price_per_sqft-Calculated_price_sqft)/Calculated_price_sqft)*100, 100)
+```
+
+ ```
+Major issues identified:
+
+Mixed unit formats (sqft / sqyrd / Lac / Cr)
+
+Text-based numeric values
+
+Inconsistent furnishing labels
+
+Unrealistic area or price ranges
+
+Missing facing or floor details
+
+
+📋 Methodology
+Data Profiling: Assessed completeness across all columns using completeness formulas
+
+Data Validation: Verified data formats and value ranges using validity formulas
+
+Data Standardization: Converted textual representations to numeric values using conversion formulas
+
+Feature Engineering: Created calculated fields using price and area formulas
+
+Quality Scoring: Generated overall data quality metrics using weighted averages
+
+Reliability Classification: Categorized data based on price consistency using deviation thresholds
+
+
+🎯 Key Insights
+The analysis reveals a high-quality dataset with excellent completeness (97.9%) and good overall reliability (91.7%). The price deviation metrics help identify properties with consistent pricing patterns versus those requiring further verification using the standardized formulas.
+
+This framework provides a robust Excel-based solution for real estate data quality assessment using practical formulas that can be directly implemented in spreadsheet applications.
